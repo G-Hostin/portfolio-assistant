@@ -1,0 +1,106 @@
+[
+  {
+    "lang": "fr",
+    "question": "Gregory a-t-il déjà mis un modèle en production ?",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "firstWordMs": 1985,
+    "totalMs": 2778,
+    "answer": "Oui, Gregory a déployé plusieurs modèles en production:Un solveur de planification pour CF2i, en production active.Une API de scoring de crédit avec base de données, tableau de bord et CI/CD (GitHub Actions).Une API de prédiction de turnover sur Hugging Face Spaces.Essayez la démo de l’API de scoring de crédit pour voir son fonctionnement en action. [1]",
+    "sources": [
+      {
+        "title": "Questions fréquentes sur Gregory Hostin",
+        "href": "/fr/about/#faq"
+      }
+    ],
+    "demos": [
+      {
+        "label": "Ouvrir la démo : Scoring du risque de crédit et surveillance en production",
+        "href": "/fr/projects/credit-scoring/#demo"
+      }
+    ],
+    "linkStatus": {
+      "/fr/about/#faq": 200,
+      "/fr/projects/credit-scoring/#demo": 200
+    },
+    "stream": {
+      "status": 200,
+      "cors": "http://localhost:3100",
+      "events": {
+        "sequence": [
+          "meta",
+          "delta",
+          "replace",
+          "done"
+        ],
+        "counts": {
+          "meta": 1,
+          "delta": 89,
+          "replace": 1,
+          "done": 1
+        }
+      }
+    },
+    "feedback": 200,
+    "thanks": "Merci pour votre retour.",
+    "consoleErrors": []
+  },
+  {
+    "lang": "en",
+    "question": "Show me a computer vision project.",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "firstWordMs": 768,
+    "totalMs": 2570,
+    "answer": "Gregory has two computer vision projects:Clothing Segmentation: A semantic segmentation model that labels each pixel in a photo (e.g., top, trousers, shoes). The demo lets you test it live in your browser—no uploads, no server costs [1]. Try it with your own photos or the webcam.Brain MRI Screening with Few Labels: Uses a pretrained vision model (DINOv2) to visualize unlabeled MRI scans and show how doctor labels spread to similar scans. Includes a demo with interactive maps [2].",
+    "sources": [
+      {
+        "title": "Clothing Segmentation",
+        "href": "/en/projects/clothing-segmentation/"
+      },
+      {
+        "title": "Brain MRI Screening with Few Labels",
+        "href": "/en/projects/brain-mri/"
+      }
+    ],
+    "demos": [
+      {
+        "label": "Open the demo: Clothing Segmentation",
+        "href": "/en/projects/clothing-segmentation/#demo"
+      },
+      {
+        "label": "Open the demo: Brain MRI Screening with Few Labels",
+        "href": "/en/projects/brain-mri/#demo"
+      }
+    ],
+    "linkStatus": {
+      "/en/projects/clothing-segmentation/": 200,
+      "/en/projects/brain-mri/": 200,
+      "/en/projects/clothing-segmentation/#demo": 200,
+      "/en/projects/brain-mri/#demo": 200
+    },
+    "stream": {
+      "status": 200,
+      "cors": "http://localhost:3100",
+      "events": {
+        "sequence": [
+          "meta",
+          "delta",
+          "done"
+        ],
+        "counts": {
+          "meta": 1,
+          "delta": 114,
+          "done": 1
+        }
+      }
+    },
+    "feedback": 200,
+    "thanks": "Thanks for the feedback.",
+    "consoleErrors": []
+  }
+]

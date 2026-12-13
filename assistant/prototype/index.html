@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio Assistant · prototype</title>
+<!-- Minimal widget proving the API works (SSE stream, sources, demo button, feedback).
+     It will be restyled inside the Next.js site. No dependency, no build step. -->
+<style>
+  :root { --ink:#1b2422; --muted:#5f6b67; --line:#d9dfdc; --accent:#0f766e; --bg:#f5f6f4; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; color:var(--ink); background:var(--bg); }
+  main { max-width:640px; margin:0 auto; padding:20px 16px 160px; }
+  .a .text p { margin:0 0 8px; } .a .text ul { margin:0 0 8px; padding-left:20px; } .a .text li { margin:2px 0; }
+  h1 { font-size:20px; margin:0 0 4px; }
+  .note { color:var(--muted); font-size:13px; margin:0 0 16px; }
+  .suggest { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
+  .suggest button { border:1px solid var(--line); background:#fff; border-radius:999px; padding:6px 12px; font:inherit; font-size:14px; cursor:pointer; }
+  .msg { margin:12px 0; }
+  .q { text-align:right; }
+  .q span { display:inline-block; background:var(--ink); color:#fff; padding:8px 12px; border-radius:14px 14px 2px 14px; max-width:85%; text-align:left; }
+  .a { background:#fff; border:1px solid var(--line); border-radius:14px 14px 14px 2px; padding:12px 14px; }
+  .a .text { white-space:pre-wrap; }
+  .a .text.typing::after { content:"▍"; color:var(--accent); animation:blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity:0; } }
+  .sources { margin-top:10px; font-size:13px; color:var(--muted); }
+  .sources a { color:var(--accent); }
+  .actions { margin-top:10px; display:flex; gap:8px; flex-wrap:wrap; }
+  .actions a { background:var(--accent); color:#fff; text-decoration:none; padding:7px 12px; border-radius:8px; font-size:14px; }
+  .feedback { margin-top:8px; display:flex; gap:6px; align-items:center; font-size:13px; color:var(--muted); }
+  .feedback button { border:1px solid var(--line); background:#fff; border-radius:6px; cursor:pointer; padding:2px 8px; font-size:15px; }
+  .meta { font-size:11px; color:#8a948f; margin-top:6px; }
+  form { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--line); padding:12px 16px; }
+  form div { max-width:640px; margin:0 auto; display:flex; gap:8px; }
+  input { flex:1; font:inherit; padding:10px 12px; border:1px solid var(--line); border-radius:10px; }
+  form button { font:inherit; background:var(--accent); color:#fff; border:0; border-radius:10px; padding:0 16px; cursor:pointer; }
+  .count { font-size:11px; color:var(--muted); text-align:right; max-width:640px; margin:4px auto 0; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Ask about Gregory's work</h1>
+  <p class="note" id="disclaimer">AI assistant: answers are generated from the portfolio pages and may contain mistakes.
+    Questions are kept 90 days to improve the assistant, without your IP address.</p>
+  <div class="suggest" id="suggest"></div>
+  <div id="log" aria-live="polite"></div>
+</main>
+<form id="form" autocomplete="off">
+  <div><input id="q" maxlength="500" placeholder="Has he put a model in production?" aria-label="Your question">
+  <button type="submit" id="send">Ask</button></div>
+  <p class="count" id="count">0 / 500</p>
+</form>
+<script>
+const params = new URLSearchParams(location.search);
+const API = params.get("api") || (location.port === "8100" ? "" : "http://localhost:8100");
+const SITE = params.get("site") || "http://localhost:3100";  // relative page URLs from the API point there
+const LANG = params.get("lang") || ((navigator.language || "en").slice(0, 2) === "fr" ? "fr" : "en");
+const SUGGEST = {
+  en: ["Has he put a model in production?", "Show me a computer vision project", "When is he available?"],
+  fr: ["A-t-il déjà mis un modèle en production ?", "Montre-moi un projet de vision", "Quand est-il disponible ?"],
+};
+const UI = {
+  en: {title: "Ask about Gregory's work", ask: "Ask", placeholder: "Has he put a model in production?",
+       disclaimer: "AI assistant: answers are generated from the portfolio pages and may contain mistakes. Questions are kept 90 days to improve the assistant, without your IP address.",
+       offline: "The assistant cannot be reached. You can still write to Gregory through the contact form."},
+  fr: {title: "Questions sur le travail de Gregory", ask: "Envoyer", placeholder: "A-t-il déjà mis un modèle en production ?",
+       disclaimer: "Assistant IA : les réponses sont générées à partir des pages du portfolio et peuvent contenir des erreurs. Les questions sont conservées 90 jours pour améliorer l'assistant, sans votre adresse IP.",
+       offline: "L'assistant est injoignable. Vous pouvez écrire à Gregory via le formulaire de contact."},
+};
+const T = UI[LANG] || UI.en;
+document.documentElement.lang = LANG;
+document.querySelector("h1").textContent = T.title;
+document.getElementById("disclaimer").textContent = T.disclaimer;
+document.getElementById("send").textContent = T.ask;
+document.getElementById("q").placeholder = T.placeholder;
+const session = crypto.randomUUID ? crypto.randomUUID() : String(Date.now());
+const log = document.getElementById("log"), input = document.getElementById("q");
+
+for (const s of SUGGEST[LANG] || SUGGEST.en) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = s; b.onclick = () => ask(s);
+  document.getElementById("suggest").append(b);
+}
+input.addEventListener("input", () => document.getElementById("count").textContent = `${input.value.length} / 500`);
+document.getElementById("form").addEventListener("submit", e => { e.preventDefault(); if (input.value.trim()) ask(input.value.trim()); });
+
+function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
+
+async function ask(question) {
+  input.value = ""; document.getElementById("send").disabled = true;
+  const q = el("div", "msg q"); q.append(el("span", "", question)); log.append(q);
+  const a = el("div", "msg a"); const text = el("div", "text typing"); a.append(text); log.append(a);
+  a.scrollIntoView({behavior: "smooth", block: "end"});
+  const t0 = performance.now(); let firstWord = null;
+  try {
+    const res = await fetch(`${API}/v1/ask/stream`, {
+      method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({question, lang: LANG, session_id: session}),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      text.textContent = err.detail || `Error ${res.status}`; return;
+    }
+    const reader = res.body.getReader(); const dec = new TextDecoder(); let buf = "";
+    for (;;) {
+      const {value, done} = await reader.read(); if (done) break;
+      buf += dec.decode(value, {stream: true});
+      let i;
+      while ((i = buf.indexOf("\n\n")) >= 0) {
+        const block = buf.slice(0, i); buf = buf.slice(i + 2);
+        const ev = /^event: (.*)$/m.exec(block)?.[1]; const data = JSON.parse(/^data: (.*)$/m.exec(block)?.[1] || "{}");
+        if (ev === "delta") { if (firstWord === null) firstWord = performance.now() - t0; text.textContent += data.text; }
+        else if (ev === "replace") text.textContent = data.text;
+        else if (ev === "done") finish(a, text, data, firstWord, performance.now() - t0);
+      }
+    }
+  } catch (e) {
+    text.textContent = T.offline;
+  } finally { text.classList.remove("typing"); document.getElementById("send").disabled = false; input.focus(); }
+}
+
+function render(md) {
+  // tiny, safe Markdown: escape everything first, then bold, italics and "- " bullet lists only
+  const esc = md.replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const inline = s => s.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<em>$2</em>");
+  const out = []; let list = null;
+  for (const line of esc.split("\n")) {
+    const m = /^\s*[-•]\s+(.*)$/.exec(line);
+    if (m) { if (!list) { list = []; } list.push(`<li>${inline(m[1])}</li>`); continue; }
+    if (list) { out.push(`<ul>${list.join("")}</ul>`); list = null; }
+    if (line.trim()) out.push(`<p>${inline(line)}</p>`);
+  }
+  if (list) out.push(`<ul>${list.join("")}</ul>`);
+  return out.join("");
+}
+
+function finish(a, text, r, firstWord, total) {
+  text.innerHTML = render(r.answer);
+  if (r.sources?.length) {
+    const s = el("div", "sources", LANG === "fr" ? "Sources : " : "Sources: ");
+    r.sources.forEach((src, i) => {
+      const link = el("a", "", `[${i + 1}] ${src.title}`); link.href = new URL(src.url, SITE).href; link.target = "_blank";
+      s.append(link); if (i < r.sources.length - 1) s.append(" · ");
+    });
+    a.append(s);
+  }
+  if (r.actions?.length) {
+    const box = el("div", "actions");
+    for (const act of r.actions) {
+      const link = el("a", "demo", act.label); link.href = act.url ? new URL(act.url, SITE).href : "#"; link.dataset.slug = act.slug;
+      // On the real site this opens the demo of `act.slug` in place.
+      link.onclick = e => { e.preventDefault(); alert(`open_demo → ${act.slug}`); };
+      box.append(link);
+    }
+    a.append(box);
+  }
+  const fb = el("div", "feedback", LANG === "fr" ? "Utile ?" : "Helpful?");
+  for (const [label, rating] of [["👍", 1], ["👎", -1]]) {
+    const b = el("button", "", label); b.title = rating > 0 ? "Yes" : "No";
+    b.onclick = async () => {
+      const ok = await fetch(`${API}/v1/feedback`, {method: "POST", headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({interaction_id: r.interaction_id, rating})}).then(x => x.ok).catch(() => false);
+      fb.textContent = ok ? (LANG === "fr" ? "Merci !" : "Thanks!") : "Feedback not sent";
+    };
+    fb.append(b);
+  }
+  a.append(fb);
+  a.append(el("div", "meta", `index ${r.index_version} · first word ${Math.round(firstWord ?? total)} ms · total ${Math.round(total)} ms · ${r.status}`));
+  a.dataset.done = "1";
+  a.scrollIntoView({behavior: "smooth", block: "end"});
+}
+</script>
+</body>
+</html>

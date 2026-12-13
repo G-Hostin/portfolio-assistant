@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+.venv
+.pytest_cache/
+.ruff_cache/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Runtime state (journal, embedding cache) and built indexes: produced by the pipeline, not versioned
+data/
+indexes/
+
+# Tooling
+node_modules/

@@ -1,0 +1,542 @@
+# Skills of Gregory Hostin. Single source for the site (skills band, mind map)
+# and for the assistant.
+#
+# level:
+#   1 = notions, not used in a project yet (shown as a growth area)
+#   2 = used in one project
+#   3 = used in several projects, or put in production
+#   4 = mastered, used in real production
+# A level comes only from the evidence listed, never from an impression.
+#
+# evidence:
+#   project slugs (content/projects/<slug>.<lang>.md)
+#   work-cf2i, work-webrio, work-foussier = professional experience (content/profile/profile.<lang>.md)
+#   profile = stated in the profile (spoken languages)
+#   portfolio-assistant = this assistant (case study since 2026-10-07): listed as proof, never counted for the level.
+#
+# short_en / short_fr = label of the chip on the home page. site: false = kept for the mind map and the
+# assistant, not shown on the site. Job evidence (work-cf2i, work-webrio) follows Gregory's LinkedIn
+# (copy of 2026-10-03), updated on 2026-10-07.
+#
+# Checked on 2026-10-06 against pyproject.toml, notebooks, Dockerfiles and GitHub workflows of
+# each project. Not listed because there is no evidence: Kubernetes, TensorFlow/Keras, spaCy,
+# DVC, Kubeflow, PySpark.
+
+# ---------- LLMs, RAG & agents ----------
+- id: llm-apis
+  name: LLM APIs & prompting
+  name_fr: "API de LLM et prompting"
+  category: llm-rag
+  short_fr: "API de LLM"
+  short_en: "LLM APIs"
+  level: 3
+  evidence: [work-cf2i, work-webrio, events-rag, portfolio-assistant, chess-opening-agent, medical-triage]
+  note_en: "Generative AI tools rolled out at CF2i; LLM content generation and AI-assisted data ingestion for Webrio clients; Mistral API (chat and embeddings) in the event assistant."
+  note_fr: "Outils d'IA générative déployés chez CF2i ; génération de contenus par LLM et ingestion de données assistée par IA pour les clients de Webrio ; API Mistral (génération et embeddings) dans l'assistant d'événements."
+
+- id: rag
+  name: Retrieval-augmented generation (RAG)
+  name_fr: "Génération augmentée par la recherche (RAG)"
+  category: llm-rag
+  short_fr: "RAG"
+  short_en: "RAG"
+  level: 3
+  evidence: [work-cf2i, events-rag, portfolio-assistant, chess-opening-agent]
+  note_en: "A RAG assistant over internal documentation, in production (LangChain, FAISS, FastAPI); an event assistant over 2,289 upcoming events that cites its sources."
+  note_fr: "Assistant RAG en production sur une documentation interne (LangChain, FAISS, FastAPI) ; assistant d'événements sur 2 289 événements à venir, qui cite ses sources."
+
+- id: langchain
+  name: LangChain
+  category: llm-rag
+  short_fr: "LangChain"
+  short_en: "LangChain"
+  level: 3
+  evidence: [work-cf2i, events-rag, chess-opening-agent]
+  note_en: "In production at CF2i (internal documentation assistant) and in the event assistant: retrieval, prompt and LLM call chained."
+  note_fr: "En production chez CF2i (assistant sur la documentation interne) et dans l'assistant d'événements : recherche, prompt et appel au LLM enchaînés."
+
+- id: vector-search
+  name: Embeddings & vector search (FAISS)
+  name_fr: "Embeddings et recherche vectorielle (FAISS)"
+  category: llm-rag
+  short_fr: "FAISS & embeddings"
+  short_en: "FAISS & embeddings"
+  level: 3
+  evidence: [work-cf2i, events-rag, portfolio-assistant, chess-opening-agent]
+  note_en: "FAISS index in production at CF2i; in the event assistant, mistral-embed embeddings and top-5 retrieval over 6,128 passages."
+  note_fr: "Index FAISS en production chez CF2i ; dans l'assistant d'événements, embeddings mistral-embed et recherche des 5 passages les plus proches parmi 6 128."
+
+- id: llm-evaluation
+  name: LLM evaluation (Ragas, reference questions)
+  name_fr: "Évaluation de LLM (Ragas, questions de référence)"
+  category: llm-rag
+  short_fr: "Évaluation de LLM (Ragas)"
+  short_en: "LLM evaluation (Ragas)"
+  level: 3
+  evidence: [work-cf2i, events-rag, portfolio-assistant, medical-triage]
+  note_en: "RAG assistant in production evaluated with Ragas; on the event assistant: 20 hand-annotated questions, faithfulness 0.98, context precision 0.89, compared with the original pipeline on the same questions; 57 reference questions and an evaluation gate for the Portfolio Assistant."
+  note_fr: "Assistant RAG en production évalué avec Ragas ; sur l'assistant d'événements : 20 questions annotées à la main, fidélité 0,98, précision du contexte 0,89, comparées au pipeline d'origine sur les mêmes questions ; 57 questions de référence et une barrière d'évaluation pour l'Assistant du portfolio."
+
+- id: agents
+  name: AI agents (tool calling, LangGraph, MCP)
+  name_fr: "Agents IA (appel d'outils, LangGraph, MCP)"
+  category: llm-rag
+  short_fr: "Agents IA"
+  short_en: "AI agents"
+  level: 2
+  evidence: [chess-opening-agent]
+  note_en: "A LangGraph agent in the chess opening coach: a fixed graph that calls Lichess, Stockfish, Milvus, YouTube and Gemini; an online MCP server, usable from Claude, ChatGPT and other compatible assistants."
+  note_fr: "Un agent LangGraph dans le coach d'ouvertures d'échecs : un graphe fixe qui appelle Lichess, Stockfish, Milvus, YouTube et Gemini ; un serveur MCP en ligne, utilisable depuis Claude, ChatGPT et les autres assistants compatibles."
+
+- id: mcp
+  name: MCP server (Model Context Protocol)
+  name_fr: "Serveur MCP (Model Context Protocol)"
+  category: llm-rag
+  short_fr: "Serveur MCP"
+  short_en: "MCP server"
+  level: 2
+  evidence: [chess-opening-agent]
+  note_en: "The chess opening coach is also an online MCP server (Streamable HTTP, official Python SDK): six read-only tools, three resources and a prompt, usable from Claude, ChatGPT and other compatible assistants."
+  note_fr: "Le coach d'ouvertures d'échecs est aussi un serveur MCP en ligne (Streamable HTTP, SDK Python officiel) : six outils en lecture seule, trois ressources et un prompt, utilisables depuis Claude, ChatGPT et les autres assistants compatibles."
+
+- id: langgraph
+  name: LangGraph
+  category: llm-rag
+  short_fr: "LangGraph"
+  short_en: "LangGraph"
+  level: 2
+  evidence: [chess-opening-agent]
+  note_en: "The chess opening coach's agent is a fixed LangGraph graph of five nodes: masters' moves (Lichess), Stockfish, Wikichess excerpts (Milvus), YouTube videos, then the explanation written by the LLM."
+  note_fr: "L'agent du coach d'ouvertures d'échecs est un graphe LangGraph fixe de cinq nœuds : coups des maîtres (Lichess), Stockfish, extraits Wikichess (Milvus), vidéos YouTube, puis l'explication rédigée par le LLM."
+
+- id: llm-fine-tuning
+  name: LLM fine-tuning
+  category: llm-rag
+  short_fr: "Fine-tuning de LLM"
+  short_en: "LLM fine-tuning"
+  level: 2
+  evidence: [medical-triage]
+  note_en: "Qwen3-1.7B-Base fine-tuned for emergency triage: supervised fine-tuning with LoRA, then DPO, with TRL and PEFT on a single 12 GB graphics card."
+  note_fr: "Qwen3-1.7B-Base affiné pour le triage aux urgences : fine-tuning supervisé avec LoRA puis DPO, avec TRL et PEFT, sur une seule carte graphique de 12 Go."
+
+# ---------- AI frameworks & techniques ----------
+- id: scikit-learn
+  name: scikit-learn
+  category: ai-frameworks
+  short_fr: "scikit-learn"
+  short_en: "scikit-learn"
+  level: 3
+  evidence: [work-cf2i, building-energy, attrition, credit-scoring, brain-mri]
+  note_en: "Used in production at work; pipelines, cross-validation, GridSearchCV, clustering and semi-supervised methods (LabelSpreading)."
+  note_fr: "Utilisé en production au travail ; pipelines, validation croisée, GridSearchCV, clustering et méthodes semi-supervisées (LabelSpreading)."
+
+- id: xgboost-lightgbm
+  name: XGBoost & LightGBM
+  category: ai-frameworks
+  short_fr: "XGBoost & LightGBM"
+  short_en: "XGBoost & LightGBM"
+  level: 3
+  evidence: [work-cf2i, attrition, credit-scoring]
+  note_en: "XGBoost classification model on internal data at CF2i, tracked with MLflow; XGBoost for employee attrition, LightGBM for credit risk (AUC 0.785)."
+  note_fr: "Modèle de classification XGBoost sur données internes chez CF2i, suivi avec MLflow ; XGBoost pour l'attrition des salariés, LightGBM pour le risque de crédit (AUC 0,785)."
+
+- id: pytorch
+  name: PyTorch
+  category: ai-frameworks
+  short_fr: "PyTorch"
+  short_en: "PyTorch"
+  level: 3
+  evidence: [brain-mri, lunar-lander, medical-triage]
+  note_en: "Fine-tuned a ResNet18 on brain MRIs; wrote a DQN by hand before using Stable-Baselines3."
+  note_fr: "ResNet18 fine-tuné sur des IRM ; DQN écrit à la main avant d'utiliser Stable-Baselines3."
+
+- id: torchvision-timm
+  name: torchvision & timm (pretrained vision models)
+  name_fr: "torchvision et timm (modèles de vision pré-entraînés)"
+  category: ai-frameworks
+  short_fr: "torchvision & timm"
+  short_en: "torchvision & timm"
+  level: 2
+  evidence: [brain-mri]
+  note_en: "Image embeddings from ResNet50 and DINOv2, compared for clustering."
+  note_fr: "Embeddings d'images extraits avec ResNet50 et DINOv2, comparés pour le clustering."
+
+- id: huggingface-hub
+  name: Hugging Face Hub (pretrained models, Inference API, Spaces)
+  name_fr: "Hugging Face Hub (modèles pré-entraînés, Inference API, Spaces)"
+  category: ai-frameworks
+  short_fr: "Hugging Face Hub"
+  short_en: "Hugging Face Hub"
+  level: 3
+  evidence: [clothing-segmentation, attrition, medical-triage]
+  note_en: "SegFormer called through the Inference API with retries and rate limiting; an API deployed on Spaces."
+  note_fr: "SegFormer appelé via l'Inference API avec relances et limitation d'appels ; une API déployée sur Spaces."
+
+- id: transformers
+  name: Hugging Face Transformers (library)
+  name_fr: "Hugging Face Transformers (bibliothèque)"
+  category: ai-frameworks
+  short_fr: "Transformers"
+  short_en: "Transformers"
+  level: 2
+  evidence: [medical-triage]
+  note_en: "Loading, SFT and DPO training (TRL) and evaluation of the emergency triage model, then served with vLLM."
+  note_fr: "Chargement, entraînement SFT et DPO (TRL) et évaluation du modèle de triage aux urgences, puis service par vLLM."
+
+- id: stable-baselines3
+  name: Stable-Baselines3 & Gymnasium
+  name_fr: "Stable-Baselines3 et Gymnasium"
+  category: ai-frameworks
+  short_fr: "Stable-Baselines3"
+  short_en: "Stable-Baselines3"
+  level: 2
+  evidence: [lunar-lander]
+  note_en: "DQN and PPO trained and compared; PPO reaches 258.1 on average over 100 episodes (target 200)."
+  note_fr: "DQN et PPO entraînés et comparés ; PPO atteint 258,1 de moyenne sur 100 épisodes (cible 200)."
+
+- id: shap
+  name: SHAP (model explanations)
+  name_fr: "SHAP (explication des modèles)"
+  category: ai-frameworks
+  short_fr: "SHAP"
+  short_en: "SHAP"
+  level: 3
+  evidence: [work-cf2i, attrition, credit-scoring]
+  note_en: "Explanations of models in production at work; global and per-person explanations (beeswarm, waterfall)."
+  note_fr: "Explications de modèles en production au travail ; explications globales et individuelles (beeswarm, waterfall)."
+
+- id: or-tools
+  name: OR-Tools CP-SAT (constraint optimization)
+  name_fr: "OR-Tools CP-SAT (optimisation sous contraintes)"
+  category: ai-frameworks
+  short_fr: "OR-Tools (CP-SAT)"
+  short_en: "OR-Tools (CP-SAT)"
+  level: 3
+  evidence: [work-cf2i]
+  note_en: "Scheduling automated at CF2i with a constraint solver (Python, OR-Tools / CP-SAT)."
+  note_fr: "Planification automatisée chez CF2i avec un optimiseur sous contraintes (Python, OR-Tools / CP-SAT)."
+
+- id: classification
+  name: Classification on imbalanced data (cost-based threshold)
+  name_fr: "Classification sur données déséquilibrées (seuil fixé selon le coût des erreurs)"
+  category: ai-frameworks
+  short_fr: "Classification déséquilibrée"
+  short_en: "Imbalanced classification"
+  level: 3
+  evidence: [work-cf2i, attrition, credit-scoring, brain-mri]
+  note_en: "Classification model on internal data in production at CF2i; metric chosen from the most costly error, decision threshold tuned on a business cost (missed default = 10 x refused good client)."
+  note_fr: "Modèle de classification sur données internes en production chez CF2i ; métrique choisie selon l'erreur la plus coûteuse, seuil réglé sur un coût métier (défaut non détecté = 10 x bon client refusé)."
+
+- id: regression
+  name: Regression
+  category: ai-frameworks
+  short_fr: "Régression"
+  short_en: "Regression"
+  level: 3
+  evidence: [work-cf2i, building-energy]
+  note_en: "Used in production at work; linear, Ridge, random forest and SVR compared on building energy, Ridge kept (R² about 0.73 on the test set)."
+  note_fr: "Utilisée en production au travail ; régression linéaire, Ridge, forêt aléatoire et SVR comparées sur l'énergie des bâtiments, Ridge retenu (R² d'environ 0,73 sur le test)."
+
+- id: clustering-semi-supervised
+  name: Clustering & semi-supervised learning
+  name_fr: "Clustering et apprentissage semi-supervisé"
+  category: ai-frameworks
+  short_fr: "Clustering & semi-supervisé"
+  short_en: "Clustering & semi-supervised"
+  level: 3
+  evidence: [work-cf2i, brain-mri]
+  note_en: "Used in production at work; k-means, agglomerative, DBSCAN; label spreading and pseudo-labels with 72 doctor labels."
+  note_fr: "Utilisés en production au travail ; k-means, agglomératif, DBSCAN ; propagation d'étiquettes et étiquettes faibles avec 72 étiquettes de médecin."
+
+- id: computer-vision
+  name: Computer vision (segmentation, image classification, embeddings)
+  name_fr: "Vision par ordinateur (segmentation, classification d'images, embeddings)"
+  category: ai-frameworks
+  short_fr: "Vision par ordinateur"
+  short_en: "Computer vision"
+  level: 3
+  evidence: [brain-mri, clothing-segmentation]
+  note_en: "Clothing segmentation scored by mIoU, running in the browser (ONNX); MRI classification with pretrained backbones."
+  note_fr: "Segmentation de vêtements mesurée en mIoU, exécutée dans le navigateur (ONNX) ; classification d'IRM avec des modèles pré-entraînés."
+
+- id: reinforcement-learning
+  name: Reinforcement learning (Q-learning, DQN, PPO)
+  name_fr: "Apprentissage par renforcement (Q-learning, DQN, PPO)"
+  category: ai-frameworks
+  short_fr: "Apprentissage par renforcement"
+  short_en: "Reinforcement learning"
+  level: 2
+  evidence: [lunar-lander]
+  note_en: "Q-table written by hand, DQN ablation, PPO selected for its stability (worst of 100 episodes: +150)."
+  note_fr: "Q-table écrite à la main, ablation sur DQN, PPO retenu pour sa régularité (pire des 100 épisodes : +150)."
+
+# ---------- MLOps ----------
+- id: fastapi
+  name: Model serving APIs (FastAPI, Pydantic)
+  name_fr: "API de service de modèles (FastAPI, Pydantic)"
+  category: mlops
+  short_fr: "FastAPI"
+  short_en: "FastAPI"
+  level: 3
+  evidence: [work-cf2i, attrition, credit-scoring, events-rag, lunar-lander, portfolio-assistant, chess-opening-agent, medical-triage]
+  note_en: "APIs in production at CF2i (RAG assistant, classification model); four project APIs with input validation and Swagger docs, two deployed online."
+  note_fr: "API en production chez CF2i (assistant RAG, modèle de classification) ; quatre API de projets avec validation des entrées et documentation Swagger, dont deux en ligne."
+
+- id: mlflow
+  name: MLflow (tracking, model registry)
+  name_fr: "MLflow (suivi des expériences, registre de modèles)"
+  category: mlops
+  short_fr: "MLflow"
+  short_en: "MLflow"
+  level: 3
+  evidence: [work-cf2i, credit-scoring, medical-triage]
+  note_en: "Tracking of the classification model at CF2i; for credit scoring, four models and their tuning tracked, final model registered with a production alias."
+  note_fr: "Suivi du modèle de classification chez CF2i ; pour le crédit, quatre modèles et leur optimisation suivis, modèle final enregistré avec un alias de production."
+
+- id: monitoring
+  name: Production monitoring (prediction logging, drift, dashboards)
+  name_fr: "Suivi en production (journal des prédictions, dérive, tableaux de bord)"
+  category: mlops
+  short_fr: "Suivi en production"
+  short_en: "Production monitoring"
+  level: 3
+  evidence: [work-cf2i, credit-scoring, news-pipeline, attrition, portfolio-assistant, medical-triage]
+  note_en: "Drift monitoring of a model in production at CF2i; every prediction stored in a database, drift tests, latency and error rate, pipeline metrics with automatic quality checks."
+  note_fr: "Suivi de dérive d'un modèle en production chez CF2i ; chaque prédiction enregistrée en base, tests de dérive, latence et taux d'erreur, métriques de pipeline avec contrôle qualité automatique."
+
+- id: evidently
+  name: Evidently (data drift)
+  name_fr: "Evidently (dérive des données)"
+  category: mlops
+  short_fr: "Evidently"
+  short_en: "Evidently"
+  level: 3
+  evidence: [work-cf2i, credit-scoring]
+  note_en: "Drift monitoring with Evidently in production at CF2i; drift report comparing production data with a training reference (credit scoring)."
+  note_fr: "Suivi de dérive avec Evidently en production chez CF2i ; rapport qui compare les données de production à une référence d'entraînement (crédit)."
+
+- id: ci-cd
+  name: CI/CD (GitHub Actions)
+  category: mlops
+  short_fr: "CI/CD (GitHub Actions)"
+  short_en: "CI/CD (GitHub Actions)"
+  level: 3
+  evidence: [attrition, credit-scoring, work-cf2i, portfolio-assistant, medical-triage]
+  note_en: "GitHub Actions pipelines at CF2i (dev, staging and prod environments, model industrialization); lint, tests and Docker build on each pull request, deployment on merge."
+  note_fr: "Pipelines GitHub Actions chez CF2i (environnements dev, staging et prod, industrialisation d'un modèle) ; lint, tests et construction Docker à chaque pull request, déploiement au merge."
+
+- id: onnx
+  name: ONNX & ONNX Runtime
+  name_fr: "ONNX et ONNX Runtime"
+  category: mlops
+  short_fr: "ONNX Runtime"
+  short_en: "ONNX Runtime"
+  level: 3
+  evidence: [work-cf2i, credit-scoring, clothing-segmentation]
+  note_en: "Models served with ONNX Runtime in production at work; credit model converted to ONNX: inference 147 times faster, Docker image from 1.1 GB to 480 MB; segmentation running in the browser."
+  note_fr: "Modèles servis avec ONNX Runtime en production au travail ; modèle de crédit converti en ONNX : inférence 147 fois plus rapide, image Docker de 1,1 Go à 480 Mo ; segmentation exécutée dans le navigateur."
+
+- id: testing
+  name: Automated tests (pytest)
+  name_fr: "Tests automatisés (pytest)"
+  category: mlops
+  short_fr: "pytest"
+  short_en: "pytest"
+  level: 3
+  evidence: [work-cf2i, attrition, credit-scoring, events-rag, portfolio-assistant, chess-opening-agent, medical-triage]
+  note_en: "Tests in the CI of production code at work; unit and API tests, 18 tests and 97% coverage on the attrition API."
+  note_fr: "Tests dans la CI du code en production au travail ; tests unitaires et d'API, 18 tests et 97 % de couverture sur l'API d'attrition."
+
+# ---------- Data engineering ----------
+- id: pandas
+  name: pandas & Parquet
+  category: data-engineering
+  short_fr: "pandas & Parquet"
+  short_en: "pandas & Parquet"
+  level: 3
+  evidence: [work-cf2i, building-energy, attrition, credit-scoring, news-pipeline]
+  note_en: "Data pipelines in production at work; cleaning, joins of 7 tables (credit), feature engineering, Parquet exports."
+  note_fr: "Pipelines de données en production au travail ; nettoyage, jointure de 7 tables (crédit), feature engineering, exports Parquet."
+
+- id: sql-postgresql
+  name: SQL & PostgreSQL
+  name_fr: "SQL et PostgreSQL"
+  category: data-engineering
+  short_fr: "PostgreSQL & Supabase"
+  short_en: "PostgreSQL & Supabase"
+  level: 3
+  evidence: [attrition, credit-scoring, news-pipeline, work-cf2i]
+  note_en: "Prediction logs, ETL target table with separate writer and reader roles; Supabase (PostgreSQL) in production at work."
+  note_fr: "Journaux de prédictions, table cible d'un ETL avec rôles d'écriture et de lecture séparés ; Supabase (PostgreSQL) en production au travail."
+
+- id: airflow
+  name: Apache Airflow
+  name_fr: "Apache Airflow"
+  category: data-engineering
+  short_fr: "Airflow"
+  short_en: "Airflow"
+  level: 3
+  evidence: [work-cf2i, news-pipeline]
+  note_en: "Orchestrates data pipelines in production at work; daily DAG with three extractions in parallel, transform, load into PostgreSQL and quality check (fake-news pipeline)."
+  note_fr: "Orchestre des pipelines de données en production au travail ; DAG quotidien avec trois extractions en parallèle, transformation, chargement dans PostgreSQL et contrôle qualité (pipeline fake news)."
+
+- id: data-ingestion
+  name: Data pipelines & collection (ETL, APIs, scraping)
+  name_fr: "Pipelines et collecte de données (ETL, API, scraping)"
+  category: data-engineering
+  short_fr: "ETL, API & scraping"
+  short_en: "ETL, APIs & scraping"
+  level: 3
+  evidence: [work-cf2i, work-webrio, news-pipeline, events-rag, chess-opening-agent]
+  note_en: "ETL pipelines at CF2i (imports, transformations, consistency checks, exports); scraping and enrichment with Playwright and Apify, API syncs and batch jobs for Webrio clients; paginated APIs and RSS feeds in projects."
+  note_fr: "Pipelines ETL chez CF2i (imports, transformations, contrôles de cohérence, exports) ; scraping et enrichissement avec Playwright et Apify, synchronisations via API et traitements par lots pour les clients de Webrio ; API paginées et flux RSS en projet."
+
+- id: n8n
+  name: n8n (workflow automation)
+  name_fr: "n8n (automatisation de workflows)"
+  category: data-engineering
+  short_fr: "n8n"
+  short_en: "n8n"
+  level: 3
+  evidence: [work-webrio]
+  note_en: "Orchestrates an automated e-commerce pipeline in production (product ingestion, Shopify GraphQL API)."
+  note_fr: "Orchestre un pipeline e-commerce automatisé en production (ingestion de produits, API GraphQL Shopify)."
+
+# ---------- Cloud & deployment ----------
+- id: paas-deployment
+  name: Deployment on PaaS (Render, Hugging Face Spaces)
+  name_fr: "Déploiement sur PaaS (Render, Hugging Face Spaces)"
+  category: cloud-deploy
+  short_fr: "Render & HF Spaces"
+  short_en: "Render & HF Spaces"
+  level: 3
+  evidence: [credit-scoring, attrition]
+  note_en: "API, database and dashboard described as code (render.yaml) and deployed from GitHub Actions; API on Hugging Face Spaces."
+  note_fr: "API, base et tableau de bord décrits en code (render.yaml) et déployés depuis GitHub Actions ; API sur Hugging Face Spaces."
+
+- id: linux-server
+  name: Linux servers (VPS, Caddy, Docker, systemd)
+  name_fr: "Serveurs Linux (VPS, Caddy, Docker, systemd)"
+  category: cloud-deploy
+  short_en: "Linux servers (VPS)"
+  short_fr: "Serveurs Linux (VPS)"
+  level: 3
+  evidence: [work-webrio]
+  note_en: "Sites and apps in production on a VPS I administer: Docker containers, Caddy reverse proxy with automatic HTTPS, systemd services."
+  note_fr: "Sites et applications en production sur un VPS que j'administre : conteneurs Docker, reverse proxy Caddy avec HTTPS automatique, services systemd."
+
+- id: cloud-platforms
+  name: AWS, Google Cloud, Azure
+  category: cloud-deploy
+  short_fr: "AWS, GCP, Azure"
+  short_en: "AWS, GCP, Azure"
+  site: false
+  level: 1
+  evidence: []
+  note_en: "My deployments run on Docker: Render, Hugging Face Spaces and a Linux server I administer. AWS is the next platform on my list."
+  note_fr: "Mes déploiements tournent sur Docker : Render, Hugging Face Spaces et un serveur Linux que j'administre. AWS est la prochaine plateforme au programme."
+
+- id: cloud-ml-platforms
+  name: Managed ML platforms (SageMaker, Vertex AI, Azure ML)
+  category: cloud-deploy
+  short_fr: "SageMaker, Vertex AI"
+  short_en: "SageMaker, Vertex AI"
+  site: false
+  level: 1
+  evidence: []
+  note_en: "My models are served by my own APIs, in Docker containers."
+  note_fr: "Mes modèles sont servis par mes propres API, dans des conteneurs Docker."
+
+# ---------- Containers ----------
+- id: docker
+  name: Docker & Docker Compose
+  name_fr: "Docker et Docker Compose"
+  category: containers
+  short_fr: "Docker & Compose"
+  short_en: "Docker & Compose"
+  level: 3
+  evidence: [work-cf2i, attrition, credit-scoring, events-rag, news-pipeline, portfolio-assistant, chess-opening-agent, medical-triage]
+  note_en: "Model APIs containerized in production at CF2i; images for APIs, dashboards and an Airflow stack; slim runtime image after ONNX conversion."
+  note_fr: "API de modèles conteneurisées en production chez CF2i ; images pour des API, des tableaux de bord et une stack Airflow ; image d'exécution allégée après conversion ONNX."
+
+# ---------- Languages & tools ----------
+- id: python
+  name: Python
+  category: languages-tools
+  short_fr: "Python"
+  short_en: "Python"
+  level: 4
+  evidence: [work-cf2i, events-rag, credit-scoring, attrition, brain-mri, lunar-lander, news-pipeline, building-energy, clothing-segmentation, portfolio-assistant, chess-opening-agent, medical-triage]
+  note_en: "Main language: in production at CF2i (RAG assistant, classification model, ETL, scheduling solver) and in every project."
+  note_fr: "Langage principal : en production chez CF2i (assistant RAG, modèle de classification, ETL, optimiseur de planification) et dans tous les projets."
+
+- id: typescript-nextjs
+  name: TypeScript, React & Next.js
+  category: languages-tools
+  short_fr: "TypeScript, React & Next.js"
+  short_en: "TypeScript, React & Next.js"
+  level: 4
+  evidence: [work-webrio, work-cf2i]
+  note_en: "Web apps in production since 2021: marketing and e-commerce sites for 60+ clients (Next.js, React, Tailwind, Three.js), a portal for freelance trainers at CF2i (Next.js, Supabase)."
+  note_fr: "Applications web en production depuis 2021 : sites vitrines et e-commerce pour plus de 60 clients (Next.js, React, Tailwind, Three.js), portail des formateurs indépendants chez CF2i (Next.js, Supabase)."
+
+- id: mobile-apps
+  name: Mobile apps (SwiftUI, store release, in-app subscriptions)
+  name_fr: "Apps mobiles (SwiftUI, publication sur les stores, abonnements intégrés)"
+  category: languages-tools
+  short_en: "Mobile apps (SwiftUI)"
+  short_fr: "Apps mobiles (SwiftUI)"
+  level: 3
+  evidence: [work-webrio]
+  note_en: "Mobile apps designed, built and released on the stores, with in-app subscriptions (RevenueCat)."
+  note_fr: "Applications mobiles conçues, développées et publiées sur les stores, avec abonnements in-app (RevenueCat)."
+
+- id: git-github
+  name: Git & GitHub
+  category: languages-tools
+  short_fr: "Git & GitHub"
+  short_en: "Git & GitHub"
+  level: 4
+  evidence: [work-cf2i, work-webrio, credit-scoring, attrition, medical-triage]
+  note_en: "Daily use at work with dev, staging and prod environments; branches, pull requests and conventional commits in projects."
+  note_fr: "Usage quotidien au travail avec environnements dev, staging et prod ; branches, pull requests et commits conventionnels dans les projets."
+
+- id: uv
+  name: uv (Python environments)
+  name_fr: "uv (environnements Python)"
+  category: languages-tools
+  short_fr: "uv"
+  short_en: "uv"
+  level: 3
+  evidence: [work-cf2i, events-rag, credit-scoring, attrition, brain-mri, lunar-lander, news-pipeline, portfolio-assistant, chess-opening-agent, medical-triage]
+  note_en: "Python environments of production code at work; locked dependencies (uv.lock) in every project, dependency groups to keep runtime images small."
+  note_fr: "Environnements Python du code en production au travail ; dépendances verrouillées (uv.lock) dans chaque projet, groupes de dépendances pour garder des images légères."
+
+- id: streamlit
+  name: Streamlit (dashboards)
+  name_fr: "Streamlit (tableaux de bord)"
+  category: languages-tools
+  short_fr: "Streamlit"
+  short_en: "Streamlit"
+  level: 3
+  evidence: [work-cf2i, credit-scoring, lunar-lander, news-pipeline]
+  note_en: "Internal dashboards in production at work; monitoring dashboards and a demo interface that only talks to an API."
+  note_fr: "Tableaux de bord internes en production au travail ; tableaux de bord de suivi et une interface de démo qui ne parle qu'à une API."
+
+- id: french
+  name: French
+  category: languages-tools
+  level: 4
+  cefr: native
+  evidence: [profile]
+  note_en: "Native language."
+  note_fr: "Langue maternelle."
+
+- id: english
+  name: English
+  category: languages-tools
+  level: 3
+  cefr: C1
+  evidence: [profile]
+  note_en: "C1 level."
+  note_fr: "Niveau C1."

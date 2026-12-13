@@ -1,0 +1,72 @@
+# CI for the Portfolio Assistant (monorepo: assistant/ = this project, content/ = shared corpus).
+# No secret needed: Mistral is mocked in the tests.
+name: assistant-ci
+
+on:
+  pull_request:
+    paths: ["assistant/**", "content/**", ".github/workflows/assistant-*.yml"]
+  push:
+    branches: [main]
+    paths: ["assistant/**", "content/**", ".github/workflows/assistant-*.yml"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assistant-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: assistant
+
+jobs:
+  lint-test:
+    name: Lint and tests (Mistral mocked)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: assistant/uv.lock
+      - run: uv sync --frozen --python 3.12
+      - run: uv run --no-sync ruff check .
+      - run: uv run --no-sync ruff format --check .
+      - name: Tests (no network, no API key)
+        run: uv run --no-sync pytest -q
+        env:
+          MISTRAL_API_KEY: ""
+
+  validate-corpus:
+    name: Validate content/ (schema, discretion terms, links)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: assistant/uv.lock
+      - run: uv sync --frozen --no-dev --python 3.12
+      - name: Validate the corpus
+        run: uv run --no-sync assistant validate --corpus ../content
+        env:
+          # private terms (e.g. a home address) kept out of the repository
+          FORBIDDEN_TERMS_EXTRA: ${{ secrets.FORBIDDEN_TERMS_EXTRA }}
+
+  docker-build:
+    name: Docker image builds
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/build-push-action@v6
+        with:
+          context: assistant
+          push: false
+          tags: portfolio-assistant:ci
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

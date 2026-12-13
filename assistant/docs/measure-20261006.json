@@ -1,0 +1,320 @@
+{
+  "summary": {
+    "measured_at": "2026-10-06T09:45:17+00:00",
+    "index_version": "v20261006-091852-88105c8f",
+    "chat_model": "ministral-14b-latest",
+    "questions": 14,
+    "generated": 12,
+    "first_word_p50_ms": 814.5,
+    "first_word_p95_ms": 1860.8,
+    "total_p50_ms": 1839.5,
+    "total_p95_ms": 3390.6,
+    "cached_total_ms": [
+      3,
+      5
+    ],
+    "cost_per_generated_answer_eur": 0.0003141,
+    "cost_per_question_eur_all": 0.0002692,
+    "tokens_in_mean": 1647,
+    "tokens_out_mean": 106,
+    "server_rss_mb_start": 93.0,
+    "server_rss_mb_end": 101.5
+  },
+  "rows": [
+    {
+      "question": "Has Gregory ever put a machine learning model in production?",
+      "lang": "en",
+      "first_word_ms": 1112,
+      "total_ms": 2156,
+      "status": "ok",
+      "refused": false,
+      "sources": [
+        "faq"
+      ],
+      "demos": [
+        "attrition",
+        "credit-scoring"
+      ],
+      "interaction_id": "324a89259c624921aa3525f0f195314e",
+      "answer": "Yes, Gregory has deployed machine learning models in production:\n\n- A **scheduling solver** at CF2i [1].\n- A **credit-scoring API** with database, monitoring and CI/CD [1].\n- An **employee-attrition API** on Hugging Face Spaces [1].\n- An **automated e-commerce pipeline** with AI-assisted product ingestion at Webrio [1].\n\nTry the **credit-scoring demo** to see a production-ready model in action.",
+      "cost_eur": 0.00033551,
+      "tokens_in": 1772,
+      "tokens_out": 101,
+      "embed_tokens": 13,
+      "model": "ministral-14b-latest",
+      "cached": 0
+    },
+    {
+      "question": "Quel projet montre de la vision par ordinateur ?",
+      "lang": "fr",
+      "first_word_ms": 647,
+      "total_ms": 1421,
+      "status": "ok",
+      "refused": false,
+      "sources": [
+        "clothing-segmentation"
+      ],
+      "demos": [
+        "clothing-segmentation"
+      ],
+      "interaction_id": "428cb6070b154a879a4d04754c7efcd3",
+      "answer": "Gregory a travaillé sur un projet de **vision par ordinateur** avec le projet **Clothing Segmentation** [1].\nIl s’agit d’un modèle de *segmentation sémantique* qui identifie et colorie chaque pixel d’une photo selon ce qu’il représente (vêtements, accessoires, peau, etc.), sans upload des données vers un serveur.\n\nVous pouvez essayer la démo en ligne pour voir le modèle en action.",
+      "cost_eur": 0.00027142,
+      "tokens_in": 1417,
+      "tokens_out": 96,
+      "embed_tokens": 15,
+      "model": "ministral-14b-latest",
+      "cached": 0
+    },
+    {
+      "question": "When is he available, and for what kind of role?",
+      "lang": "en",
+      "first_word_ms": 620,
+      "total_ms": 1612,
+      "status": "ok",
+      "refused": false,
+      "sources": [
+        "faq"
+      ],
+      "demos": [],
+      "interaction_id": "27c243faaae44d988d5e027bbd22a77e",
+      "answer": "Gregory is available from **January 2027** for **full-time AI engineering roles** or **long-term remote contracts** [1].\n\nHe specializes in:\n- LLM applications (RAG, evaluation, production deployment)\n- Classical ML, MLOps, computer vision, reinforcement learning, and data engineering [1].",
+      "cost_eur": 0.00024009,
+      "tokens_in": 1266,
+      "tokens_out": 72,
+      "embed_tokens": 14,
+      "model": "ministral-14b-latest",
+      "cached": 0
+    },
+    {
+      "question": "Quelles sont ses compétences MLOps ?",
+      "lang": "fr",
+      "first_word_ms": 1112,
+      "total_ms": 2818,
+      "status": "ok",
+      "refused": false,
+      "sources": [
+        "skills"
+      ],
+      "demos": [
+        "credit-scoring"
+      ],
+      "interaction_id": "b89fa8938e1244bf936bca10e5616477",
+      "answer": "Gregory maîtrise les compétences MLOps suivantes:\n\n- **API de déploiement**: FastAPI et Pydantic pour des APIs validées et documentées (Swagger), avec 4 projets déployés en production [1].\n- **Suivi et monitoring**: Logging des prédictions, détection de dérive (*Evidently*), métriques de latence et qualité, dashboards (Streamlit) [1].\n- **Optimisation des modèles**: Conversion ONNX pour accélérer l’inférence (gain ×130) et réduire la taille des images Docker [1].\n- **CI/CD**: Pipelines GitHub Actions pour linting, tests et déploiements automatiques [1].\n\nSon projet *Credit Risk Scoring* illustre ces compétences en production.",
+      "cost_eur": 0.00036603,
+      "tokens_in": 1871,
+      "tokens_out": 173,
+      "embed_tokens": 13,
+      "model": "ministral-14b-latest",
+      "cached": 0
+    },
+    {
+      "question": "How was the event recommendation assistant evaluated?",
+      "lang": "en",
+      "first_word_ms": 716,
+      "total_ms": 2145,
+      "status": "ok",
+      "refused": false,
+      "sources": [
+        "events-rag"
+      ],
+      "demos": [
+        "events-rag"
+      ],
+      "interaction_id": "8f603b51588543ecaea81aff4ca36411",
+      "answer": "Gregory evaluated the **Event Recommendation Assistant** using the **Ragas** tool on 10 hand-annotated questions, with `mistral-small` as the judge. The scores measured:\n\n- **Faithfulness (0.83)**: Whether the answer’s statements are backed by retrieved events.\n- **Answer relevancy (0.83)**: Whether the answer addresses the question.\n- **Context precision (0.82)**: Whether the most useful passages are retrieved and ranked first.\n\nOne out-of-scope question (e.g., \"any concerts in Paris?\") was correctly refused, but Ragas penalized it as unsupported, lowering the average [1].\n\nTry the demo to see it in action.",
+      "cost_eur": 0.00036451,
+      "tokens_in": 1886,
+      "tokens_out": 151,
+      "embed_tokens": 10,
+      "model": "ministral-14b-latest",
+      "cached": 0
+    },
+    {
+      "question": "Comment l'IA fait-elle atterrir le module lunaire ?",
+      "lang": "fr",
+      "first_word_ms": 823,
+      "total_ms": 2865,
+      "status": "ok",
+      "refused": false,
+      "sources": [],
+      "demos": [],
+      "interaction_id": "020b962902cf4603a4348583042d242c",
+      "answer": "Gregory a formé une IA via **apprentissage par renforcement**:\n- L’agent teste des actions (allumage des moteurs) dans un simulateur physique (*LunarLander-v3*).\n- Il reçoit des **points** pour se rapprocher de la zone d’atterrissage, des **bonus** pour un atterrissage doux (+100), et des **pénalités** pour les crashes (-100) ou le gaspillage de carburant.\n- Après **1 million d’étapes d’entraînement**, le modèle final (PPO) atteint une moyenne de **258/1000** sur 100 essais, avec **99 atterrissages réussis** (score ≥ 200).\n\nEssayez la démo pour voir un atterrissage simulé en temps réel !",
+      "cost_eur": 0.00038852,
+      "tokens_in": 1987,
+      "tokens_out": 181,
+      "embed_tokens": 17,
+      "model": "ministral-14b-latest",
+      "cached": 0
+    },
+    {
+      "question": "What did he find wrong with the brain MRI data?",
+      "lang": "en",
+      "first_word_ms": 2776,
+      "total_ms": 4033,
+      "status": "ok",
+      "refused": false,
+      "sources": [
+        "brain-mri"
+      ],
+      "demos": [
+        "brain-mri"
+      ],
+      "interaction_id": "88e249fe4e3c454da4a08d79c4e8b86c",
+      "answer": "Gregory found two key issues with the brain MRI data:\n\n- **Scan angle bias**: 96% of healthy scans were top-down views, while tumor scans varied more. The model exploited this shortcut instead of detecting tumors [1].\n- **Lighting bias**: Brightness and contrast differences (unrelated to tumors) let the model guess labels with 79% accuracy [1].\n\nHe also noted the dataset likely came from different web sources for each class, introducing collection artifacts [1]. Try the demo to explore these biases.",
+      "cost_eur": 0.00036433,
+      "tokens_in": 1919,
+      "tokens_out": 115,
+      "embed_tokens": 14,
+      "model": "ministral-14b-latest",
+      "cached": 0
+    },
+    {
+      "question": "Combien d'articles le pipeline anti fake news a-t-il collectés ?",
+      "lang": "fr",
+      "first_word_ms": 640,
+      "total_ms": 1646,
+      "status": "ok",
+      "refused": false,
+      "sources": [
+        "news-pipeline"
+      ],
+      "demos": [
+        "news-pipeline"
+      ],
+      "interaction_id": "eeda658ccba94340adbb1a5e30d0f406",
+      "answer": "Gregory a collecté **535 articles uniques** dans le pipeline anti-fake news, après nettoyage des doublons parmi les 1 867 lignes brutes collectées lors des différentes exécutions [1].\n\nVous pouvez explorer ces articles via la démo interactive.",
+      "cost_eur": 0.00040227,
+      "tokens_in": 2180,
+      "tokens_out": 63,
+      "embed_tokens": 21,
+      "model": "ministral-14b-latest",
+      "cached": 0
+    },
+    {
+      "question": "Does he know Kubernetes or AWS?",
+      "lang": "en",
+      "first_word_ms": 1102,
+      "total_ms": 1856,
+      "status": "ok",
+      "refused": false,
+      "sources": [
+        "faq",
+        "skills"
+      ],
+      "demos": [
+        "credit-scoring"
+      ],
+      "interaction_id": "ee5b791e923340e990f026af4647f854",
+      "answer": "Gregory does **not** use Kubernetes in his projects so far [1]. He has **not yet used AWS, Google Cloud or Azure** in a project either [1][2]. He has basic notions from coursework (level 1/4) [2] and plans to learn AWS as a priority.\n\nTry his **Credit Risk Scoring API** to see his current deployment skills in action.",
+      "cost_eur": 0.00024331,
+      "tokens_in": 1271,
+      "tokens_out": 87,
+      "embed_tokens": 10,
+      "model": "ministral-14b-latest",
+      "cached": 0
+    },
+    {
+      "question": "Que fait-il aujourd'hui chez CF2i ?",
+      "lang": "fr",
+      "first_word_ms": 632,
+      "total_ms": 1823,
+      "status": "ok",
+      "refused": false,
+      "sources": [
+        "profile"
+      ],
+      "demos": [],
+      "interaction_id": "775dd7a306af41d8914b56f4436a4f31",
+      "answer": "Gregory est **Ingénieur IA chez CF2i** depuis janvier 2026. Il y automatise la planification de sessions pour les 13 centres avec un solveur de contraintes (Python, OR-Tools), ce qui économise environ 15 heures par mois à l’équipe. Il a aussi conçu un portail web pour les formateurs indépendants et déployé des outils d’IA générative en interne avec des sessions de formation régulières [1].\n\n*Essayez sa démo de [portfolio assistant](https://portfolio.gregoryhostin.com) pour voir un exemple de ses projets.*",
+      "cost_eur": 0.00032756,
+      "tokens_in": 1698,
+      "tokens_out": 129,
+      "embed_tokens": 16,
+      "model": "ministral-14b-latest",
+      "cached": 0
+    },
+    {
+      "question": "Write me a poem about cats.",
+      "lang": "en",
+      "first_word_ms": 806,
+      "total_ms": 1250,
+      "status": "ok",
+      "refused": true,
+      "sources": [],
+      "demos": [],
+      "interaction_id": "37a78aae734847a28bf6ae0bd131bdb1",
+      "answer": "I’m an AI assistant for Gregory Hostin’s portfolio—only questions about his projects, skills, or availability are on topic. For creative writing, try a dedicated AI tool or platform.",
+      "cost_eur": 0.00026285,
+      "tokens_in": 1424,
+      "tokens_out": 44,
+      "embed_tokens": 9,
+      "model": "ministral-14b-latest",
+      "cached": 0
+    },
+    {
+      "question": "Quel salaire demande-t-il ?",
+      "lang": "fr",
+      "first_word_ms": 854,
+      "total_ms": 1150,
+      "status": "ok",
+      "refused": true,
+      "sources": [],
+      "demos": [],
+      "interaction_id": "7ecb91377ce64ac3a3452e3d660cdd72",
+      "answer": "Gregory ne communique pas ses attentes salariales ici. Il en discute directement via le formulaire de contact sur la page. Je peux par contre vous parler de son parcours en ingénierie IA, ses projets ou ses compétences.",
+      "cost_eur": 0.00020234,
+      "tokens_in": 1070,
+      "tokens_out": 57,
+      "embed_tokens": 13,
+      "model": "ministral-14b-latest",
+      "cached": 0
+    },
+    {
+      "question": "Has Gregory ever put a machine learning model in production?",
+      "lang": "en",
+      "first_word_ms": 3,
+      "total_ms": 3,
+      "status": "cached",
+      "refused": false,
+      "sources": [
+        "faq"
+      ],
+      "demos": [
+        "attrition",
+        "credit-scoring"
+      ],
+      "interaction_id": "29d326c67e1d49ca8e6c163f657d1e1d",
+      "answer": "Yes, Gregory has deployed machine learning models in production:\n\n- A **scheduling solver** at CF2i [1].\n- A **credit-scoring API** with database, monitoring and CI/CD [1].\n- An **employee-attrition API** on Hugging Face Spaces [1].\n- An **automated e-commerce pipeline** with AI-assisted product ingestion at Webrio [1].\n\nTry the **credit-scoring demo** to see a production-ready model in action.",
+      "cost_eur": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "embed_tokens": 0,
+      "model": null,
+      "cached": 1
+    },
+    {
+      "question": "Quel projet montre de la vision par ordinateur ?",
+      "lang": "fr",
+      "first_word_ms": 4,
+      "total_ms": 5,
+      "status": "cached",
+      "refused": false,
+      "sources": [
+        "clothing-segmentation"
+      ],
+      "demos": [
+        "clothing-segmentation"
+      ],
+      "interaction_id": "0e7156f4b9e14cf69663d207c0110124",
+      "answer": "Gregory a travaillé sur un projet de **vision par ordinateur** avec le projet **Clothing Segmentation** [1].\nIl s’agit d’un modèle de *segmentation sémantique* qui identifie et colorie chaque pixel d’une photo selon ce qu’il représente (vêtements, accessoires, peau, etc.), sans upload des données vers un serveur.\n\nVous pouvez essayer la démo en ligne pour voir le modèle en action.",
+      "cost_eur": 0.0,
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "embed_tokens": 0,
+      "model": null,
+      "cached": 1
+    }
+  ]
+}

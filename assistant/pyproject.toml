@@ -1,0 +1,58 @@
+[project]
+name = "assistant"
+version = "1.0.0"
+description = "Portfolio Assistant: a RAG over Gregory Hostin's portfolio, run as a production service (P15)"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "faiss-cpu>=1.15.1",
+    "fastapi>=0.142.2",
+    "httpx>=0.28.1",
+    "mistralai>=3.0.0",
+    "numpy>=2.5.3",
+    "prometheus-client>=0.26.0",
+    "pydantic>=2.13.5",
+    "python-dotenv>=1.2.4",
+    "pyyaml>=6.0.3",
+    "typer>=0.27.2",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.scripts]
+assistant = "assistant:main"
+
+[build-system]
+requires = ["uv_build>=0.11.25,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.1.1",
+    "pytest-asyncio>=1.4.0",
+    "ruff>=0.16.10",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+filterwarnings = ["ignore::DeprecationWarning"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+extend-exclude = ["dev-corpus", "prototype"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "S", "BLE", "SIM", "RUF"]
+ignore = [
+    "S101",    # asserts are fine in tests and invariants
+    "S311",    # random is not used for security
+    "S608",    # SQL built only from fixed fragments and placeholders
+    "S603", "S607",  # git rev-parse with fixed args
+    "RUF001", "RUF002", "RUF003",  # French typography and emoji in strings
+    "B008",    # typer/fastapi defaults
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106"]
+"src/assistant/dashboard.py" = ["E501"]  # inline HTML/CSS template
